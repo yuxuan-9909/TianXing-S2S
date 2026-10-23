@@ -1,8 +1,7 @@
 # TianXing-S2S 🌍
 
-The official implementation of TianXing-S2S.
+The source code of TianXing-S2S.
 
-- 📄 arXiv paper: [https://doi.org/10.48550/arXiv.2512.12545](https://doi.org/10.48550/arXiv.2512.12545)
 - 💻 source code: [https://github.com/yuxuan-9909/TianXing-S2S](https://github.com/yuxuan-9909/TianXing-S2S/tree/main)
 - 📦 data archive: [https://huggingface.co/datasets/yuxuan9909/Forecast_TianXing-S2S_samples_2018_2021](https://huggingface.co/datasets/yuxuan9909/Forecast_TianXing-S2S_samples_2018_2021/tree/main)
 
@@ -10,7 +9,7 @@ The official implementation of TianXing-S2S.
 
 ## 🔬 Abstract
 
-Accurate subseasonal-to-seasonal (S2S) prediction of extreme events is critical for resource planning and disaster mitigation under accelerating climate change. However, such predictions remain challenging due to complex multi-sphere interactions and intrinsic atmospheric uncertainty. Here we present TianXing-S2S, a multi-sphere coupled probabilistic model for global S2S daily ensemble forecast. TianXing-S2S first encodes diverse multi-sphere predictors into a compact latent space, then employs a diffusion model to generate daily ensemble forecasts. A novel coupling module based on optimal transport (OT) is incorporated in the denoiser to optimize the interactions between atmospheric and multi-sphere boundary conditions. Across key atmospheric variables, TianXing-S2S outperforms both the European Centre for Medium-Range Weather Forecasts (ECMWF) S2S system and FuXi-S2S in 45-day daily-mean ensemble forecasts at 1.5°×1.5° resolution. Our model achieves skillful subseasonal prediction of extreme events including heat waves and anomalous precipitation, identifying soil moisture as a critical precursor signal. Furthermore, we demonstrate that TianXing-S2S can generate stable rollout forecasts up to 180 days, establishing a robust framework for S2S research in a warming world.
+Accurate subseasonal-to-seasonal (S2S) prediction is critical for disaster mitigation under accelerating climate change, yet remains challenging due to complex multi-sphere interactions and intrinsic atmospheric uncertainty. Here we present TianXing-S2S, a multi-sphere coupled probabilistic deep learning model for global S2S ensemble forecasting. TianXing-S2S first encodes diverse multi-sphere predictors into a compact latent space, then employs a diffusion model to generate daily ensemble forecasts. A novel coupling module based on optimal transport (OT) is incorporated in the denoiser to optimize the interactions between atmospheric and multi-sphere boundary conditions. Across key atmospheric variables, TianXing-S2S outperforms both the European Centre for Medium-Range Weather Forecasts (ECMWF) S2S system and FuXi-S2S in 45-day daily-mean ensemble forecasts at 1.5°×1.5° resolution. Our model improves the prediction of extreme events including heat waves and anomalous precipitation, with multi-sphere coupling identified as a key contributor. Furthermore, we demonstrate that TianXing-S2S can generate stable rollout forecasts up to 180 days, suggesting its potential as a useful framework for probabilistic S2S prediction under a changing climate.
 
 ---
 
@@ -30,11 +29,21 @@ Accurate subseasonal-to-seasonal (S2S) prediction of extreme events is critical 
 ├── data/                                    # Figures and sample data
 │   ├── extreme_events/                      # Extreme event case study visualizations
 │   ├── long_term_forecast/                  # 180-day extended forecast animations
-│   ├── statistical_metrics/                 # CRPS scorecard figures
+│   ├── statistical_metrics/                 # fCRPS scorecards and ensemble calibration
 │   └── test_samples/                        # Sample forecast outputs
 ├── environment/                             # Environment configuration
 │   └── requirements.txt                     # Python dependencies
 └── README.md
+```
+
+---
+
+## 📊 Data Source
+
+We use the **1.5° × 1.5° ERA5 reanalysis dataset (240 longitude × 121 latitude grid points)** from [WeatherBench 2](https://weatherbench2.readthedocs.io/en/latest/data-guide.html#era5). The source data are provided in Zarr format in the [public WeatherBench 2 archive](https://console.cloud.google.com/storage/browser/weatherbench2):
+
+```text
+https://console.cloud.google.com/storage/browser/weatherbench2
 ```
 
 ---
@@ -61,12 +70,12 @@ python code/test_sample_45d.py
 
 ## ✨ Highlights
 
-**1. Superior Statistical Performance**
+**1. Probabilistic Forecast Skill and Ensemble Calibration**
 
-TianXing-S2S outperforms the ECMWF S2S ensemble across key atmospheric variables. The CRPS scorecards below show relative improvements (blue) as a function of lead time (days 11–45) for specific humidity (Q), temperature (T), zonal wind (U), meridional wind (V), geopotential height (Z), and surface variables (T2M, U10, V10, MSLP, OLR, TP).
+Panels (a) and (b) show relative fCRPS improvements against ECMWF S2S (days 11–45) and FuXi-S2S (days 11–42), respectively, for specific humidity (Q), temperature (T), zonal wind (U), meridional wind (V), and geopotential height (Z) across pressure levels, along with surface variables (T2M, U10, V10, MSLP, OLR, TP). Blue indicates improvement, red indicates degradation, and hatching marks differences that are not statistically significant at the 95% confidence level. Panel (c) shows fSSR for Z500, T2M, OLR, and TP; the dashed line at 1 denotes perfect ensemble calibration. 
 
 <p align="center">
-  <img src="data/statistical_metrics/crps_scorecard.png" width="95%">
+  <img src="data/statistical_metrics/crps_scorecard.png" alt="Figure 3. fCRPS comparisons with ECMWF S2S and FuXi-S2S, and fSSR ensemble calibration curves." width="95%">
 </p>
 
 **2. Skillful Extreme Event Prediction**
