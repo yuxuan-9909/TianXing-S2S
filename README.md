@@ -75,7 +75,7 @@ python code/test_sample_45d.py
 Panels (a) and (b) show relative fCRPS improvements against ECMWF S2S (days 11–45) and FuXi-S2S (days 11–42), respectively, for specific humidity (Q), temperature (T), zonal wind (U), meridional wind (V), and geopotential height (Z) across pressure levels, along with surface variables (T2M, U10, V10, MSLP, OLR, TP). Blue indicates improvement, red indicates degradation, and hatching marks differences that are not statistically significant at the 95% confidence level. Panel (c) shows fSSR for Z500, T2M, OLR, and TP; the dashed line at 1 denotes perfect ensemble calibration. 
 
 <p align="center">
-  <img src="data/statistical_metrics/crps_scorecard.png" alt="Figure 3. fCRPS comparisons with ECMWF S2S and FuXi-S2S, and fSSR ensemble calibration curves." width="95%">
+  <img src="data/statistical_metrics/figure3_probabilistic_skill.png" alt="Figure 3. fCRPS comparisons with ECMWF S2S and FuXi-S2S, and fSSR ensemble calibration curves." width="95%">
 </p>
 
 **2. Skillful Extreme Event Prediction**
